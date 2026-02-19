@@ -6,19 +6,20 @@ use CodeIgniter\Model;
 
 class StokMasukModel extends Model
 {
-    protected $table      = 'stok_masuk';
-    protected $primaryKey = 'id_masuk';
-    protected $returnType = 'array';
-    protected $useAutoIncrement = true;
+    // Menentukan tabel stok masuk
+    protected $table = 'stok_masuk';
 
-    // Kolom yang boleh diisi melalui insert/update
+    // Primary key tabel stok_masuk
+    protected $primaryKey = 'id_masuk';
+
+    // Tipe data yang dikembalikan (array)
+    protected $returnType = 'array';
+
+    // Field yang boleh diisi dari form
     protected $allowedFields = [
         'id_barang',
-        'id_supplier',
         'jumlah',
         'tanggal',
         'keterangan'
     ];
-
-    protected $useTimestamps = false;
 }

@@ -7,27 +7,53 @@ use App\Models\KategoriModel;
 
 class Barang extends BaseController
 {
+    /**
+     * Menampilkan halaman data barang
+     * Mendukung fitur pencarian (search)
+     */
     public function index()
     {
         $model = new BarangModel();
-        $data['barang'] = $model
-            ->select('barang.*, kategori.nama_kategori')
-            ->join('kategori', 'kategori.id_kategori = barang.id_kategori', 'left')
-            ->findAll();
+        $keyword = $this->request->getGet('keyword');
 
-        return view('barang/index', $data);
+        // Jika ada keyword (pencarian)
+        if ($keyword) {
+            $barang = $model->db->table('barang')
+                ->select('barang.*, kategori.nama_kategori')
+                ->join('kategori', 'kategori.id_kategori = barang.id_kategori', 'left')
+                ->like('barang.nama_barang', $keyword)
+                ->orLike('barang.harga', $keyword)
+                ->get()
+                ->getResultArray();
+        }
+        // Jika tidak ada pencarian, tampilkan semua data
+        else {
+            $barang = $model->getBarangWithKategori();
+        }
+
+        return view('barang/index', [
+            'barang' => $barang
+        ]);
     }
 
+    /**
+     * Menampilkan form tambah barang
+     * Data kategori dikirim untuk dropdown
+     */
     public function create()
     {
         $kategoriModel = new KategoriModel();
         $data['kategori'] = $kategoriModel->findAll();
+
         return view('barang/create', $data);
     }
 
+    /**
+     * Menyimpan data barang baru
+     */
     public function store()
     {
-        $model = new \App\Models\BarangModel();
+        $model = new BarangModel();
 
         $model->insert([
             'nama_barang' => $this->request->getPost('nama_barang'),
@@ -36,14 +62,16 @@ class Barang extends BaseController
             'harga'       => $this->request->getPost('harga'),
         ]);
 
-        return redirect()->to(base_url('barang'));
+        return redirect()->to(site_url('barang'));
     }
 
-
+    /**
+     * Menampilkan form edit barang berdasarkan ID
+     */
     public function edit($id)
     {
-        $model = new \App\Models\BarangModel();
-        $kategoriModel = new \App\Models\KategoriModel();
+        $model = new BarangModel();
+        $kategoriModel = new KategoriModel();
 
         $data['barang']   = $model->find($id);
         $data['kategori'] = $kategoriModel->findAll();
@@ -51,9 +79,12 @@ class Barang extends BaseController
         return view('barang/edit', $data);
     }
 
+    /**
+     * Memperbarui data barang
+     */
     public function update($id)
     {
-        $model = new \App\Models\BarangModel();
+        $model = new BarangModel();
 
         $model->update($id, [
             'nama_barang' => $this->request->getPost('nama_barang'),
@@ -65,12 +96,14 @@ class Barang extends BaseController
         return redirect()->to(site_url('barang'));
     }
 
-
+    /**
+     * Menghapus data barang berdasarkan ID
+     */
     public function delete($id)
     {
         $model = new BarangModel();
         $model->delete($id);
 
-        return redirect()->to('/barang');
+        return redirect()->to(site_url('barang'));
     }
 }
