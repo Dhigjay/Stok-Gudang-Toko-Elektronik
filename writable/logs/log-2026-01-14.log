@@ -1,0 +1,28 @@
+CRITICAL - 2026-01-14 05:29:45 --> ErrorException: Undefined array key "aksi"
+[Method: GET, Route: barang]
+in APPPATH\Views\barang\index.php on line 19.
+ 1 APPPATH\Views\barang\index.php(19): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "aksi"', 'C:\\xampp\\htdocs\\uas-web-2\\app\\Views\\barang\\index.php', 19)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\uas-web-2\\app\\Views\\barang\\index.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('barang/index', [], true)
+ 5 APPPATH\Controllers\Barang.php(18): view('barang/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Barang->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Barang))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-01-14 06:01:28 --> ErrorException: Undefined array key "aksi"
+[Method: GET, Route: barang]
+in APPPATH\Views\barang\index.php on line 19.
+ 1 APPPATH\Views\barang\index.php(19): CodeIgniter\Debug\Exceptions->errorHandler(2, 'Undefined array key "aksi"', 'C:\\xampp\\htdocs\\uas-web-2\\app\\Views\\barang\\index.php', 19)
+ 2 SYSTEMPATH\View\View.php(226): include('C:\\xampp\\htdocs\\uas-web-2\\app\\Views\\barang\\index.php')
+ 3 SYSTEMPATH\View\View.php(229): CodeIgniter\View\View->CodeIgniter\View\{closure}()
+ 4 SYSTEMPATH\Common.php(1167): CodeIgniter\View\View->render('barang/index', [], true)
+ 5 APPPATH\Controllers\Barang.php(18): view('barang/index', [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\Barang->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\Barang))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
